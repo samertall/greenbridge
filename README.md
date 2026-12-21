@@ -4,6 +4,11 @@ GreenBridge is an interactive green-finance concept prototype for the Green Fina
 
 **Status:** Early-stage browser prototype using synthetic data. It does not make lending decisions, certify taxonomy alignment, or handle real customer information. The proposed 90-day PoC is conditional on bank approval, signed scope, sandbox access, and required expertise.
 
+## Live demo
+
+- [GreenBridge production demo](https://greenbridge-smoky.vercel.app/)
+- [Interactive wireframes — new screening](https://greenbridge-smoky.vercel.app/#new)
+
 ## Challenge documentation
 
 - [Application Guide](docs/00_GreenBridge_Application_Guide.pdf)
