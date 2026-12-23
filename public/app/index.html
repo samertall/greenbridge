@@ -115,6 +115,7 @@ const search=document.getElementById("search"),filter=document.getElementById("s
 const apply=()=>{const term=search.value.trim().toLowerCase(),state=filter.value;const rows=cases.filter(c=>(!term||(c.name+" "+c.id+" "+c.project).toLowerCase().includes(term))&&(!state||status(c)===state));document.getElementById("rows").innerHTML=table(rows);document.getElementById("resultsCount").textContent=rows.length+" of "+cases.length;};
 search.addEventListener("input",apply);filter.addEventListener("change",apply);apply();
 }
+const field=(label,n,type="number",v="",extra="")=>'<div class="field"><label for="'+n+'">'+label+'</label><input id="'+n+'" name="'+n+'" type="'+type+'" value="'+esc(v)+'" '+extra+' required></div>';
 function newCase(){
 el.innerHTML=head("New screening","Capture the project and its energy assumptions. The next step is to review the evidence and screening gates.")+
 '<div class="steps"><span class="on">01 · Project details</span><span>02 · Evidence review</span><span>03 · Bank review</span></div>'+
