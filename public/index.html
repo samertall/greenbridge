@@ -10,72 +10,226 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--forest:#0b3029;--forest-2:#17483d;--green:#16865e;--green-dark:#0e704e;--mint:#dff2e4;--lime:#c5e9aa;--ink:#142d27;--muted:#687b73;--paper:#f7f9f5;--line:#e1e9e2;--white:#fff;--gold:#e6c77b;--shadow:0 18px 55px #0b302910}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit}button,a{outline-offset:4px}button:focus-visible,a:focus-visible{outline:3px solid #b5dd92;outline-offset:3px}
-.wrap{width:min(1160px,calc(100% - 48px));margin:0 auto}.skip{position:absolute;left:16px;top:-60px;background:#fff;color:var(--forest);padding:12px 16px;border-radius:8px;z-index:99}.skip:focus{top:12px}
-.site-header{height:82px;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #e9eee9}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:25px}
-.brand{display:flex;align-items:center;gap:11px;font-family:Manrope,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.8px;flex:none}.brandmark{width:39px;height:39px;border-radius:13px;background:var(--lime);display:grid;place-items:center;color:var(--forest)}.brandmark svg{width:23px;height:23px}.brand small{display:block;font:700 9px "DM Sans";letter-spacing:1.65px;color:#75877d;margin-top:2px}
-.navlinks{display:flex;align-items:center;gap:29px;color:#52675e;font-size:13px;font-weight:600}.navlinks a:not(.btn):hover{color:var(--green)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 19px;border-radius:9px;background:var(--green);color:#fff;font-weight:700;font-size:13px;box-shadow:0 8px 20px #16865e20;transition:background .2s,transform .2s,box-shadow .2s}.btn:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 12px 25px #16865e2b}.btn svg{width:15px;height:15px}.btn.light{background:#fff;color:var(--forest);box-shadow:none}.btn.light:hover{background:#edf7ef}.btn.outline{background:transparent;border:1px solid #a7c0b0;color:#fff;box-shadow:none}.btn.outline:hover{background:#ffffff12}
-.menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);background:#fff;color:var(--forest);border-radius:10px;align-items:center;justify-content:center}.menu-toggle svg{width:20px;height:20px}
-.hero{background:var(--forest);color:#fff;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:680px;height:680px;border:1px solid #ffffff15;border-radius:50%;right:-150px;top:-350px;box-shadow:0 0 0 65px #ffffff08,0 0 0 130px #ffffff05}.hero:after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:#8ecb8c0c;right:12%;bottom:-390px;filter:blur(10px)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center;padding:82px 0 90px}.eyebrow{display:inline-flex;align-items:center;gap:9px;text-transform:uppercase;letter-spacing:1.8px;font-size:10px;font-weight:700;color:var(--green)}.eyebrow:before{content:"";height:1px;width:24px;background:currentColor}.hero .eyebrow{color:var(--lime)}
-h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-1.3px}h1{font-size:clamp(43px,5.2vw,68px);line-height:1.045;margin:21px 0 20px;max-width:650px}h1 em{font-style:normal;color:var(--lime)}
-.lead{font-size:16px;line-height:1.8;color:#c7d9cf;max-width:555px;margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.hero-note{display:flex;align-items:center;gap:10px;color:#a9c4b7;font-size:11px;margin-top:23px;line-height:1.6}.hero-note span{width:7px;height:7px;border-radius:50%;background:#9bd59d;flex:none}
-.hero-visual{min-width:0;position:relative}.dashboard{background:#f9fbf8;color:var(--ink);border:1px solid #ffffff38;border-radius:17px;padding:17px;box-shadow:0 30px 80px #0004;transform:rotate(.7deg);position:relative}
-.dash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 3px 15px;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}.dash-head small{display:block;color:#829087;font-size:9px;font-weight:500;margin-top:4px}.demo-chip{color:#14764e;background:#e1f4e7;padding:6px 9px;border-radius:20px;font-size:9px;font-weight:700;white-space:nowrap}
-.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.metric{background:#f0f5f0;padding:12px;border-radius:9px;min-width:0}.metric small{font-size:9px;color:var(--muted);display:block}.metric b{display:block;font:800 22px Manrope;margin:7px 0 2px;letter-spacing:-.7px}.metric span{font-size:9px;color:#16865e}
-.chart-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}.chart-title{font-size:10px;font-weight:700;display:flex;justify-content:space-between;gap:8px}.chart-title span:last-child{color:#16865e}.bars{height:105px;display:flex;align-items:end;gap:13px;padding:13px 9px 0;border-bottom:1px solid var(--line)}.bars i{display:block;flex:1;border-radius:5px 5px 0 0;background:#b7d9bd}.bars i:nth-child(2n){background:#8fc69e}.bars i:last-child{background:#16855c}.chart-labels{display:flex;justify-content:space-between;font-size:8px;color:#839187;padding:7px 4px 0}
-.case-row{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px}.case-row strong{display:block;font-size:11px;margin-bottom:3px}.case-row small{color:var(--muted)}.review-chip{color:#8a5b08;background:#fff1d8;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:700;white-space:nowrap}.dash-caption{font-size:10px;color:#a8c5b6;text-align:center;margin:16px 0 0}
-.audience-strip{background:#fff;border-bottom:1px solid var(--line)}.audience-grid{display:grid;grid-template-columns:1.2fr repeat(3,1fr);align-items:center;gap:18px;padding:22px 0}.audience-title{font-size:11px;color:#819087;font-weight:700;text-transform:uppercase;letter-spacing:1.1px}.audience-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;color:#476156}.audience-item svg{width:19px;height:19px;color:var(--green);flex:none}
-.section{padding:88px 0}.section-head{max-width:680px;margin-bottom:37px}.section-head h2{font-size:clamp(31px,4vw,46px);line-height:1.13;margin:14px 0}.section-head p{color:var(--muted);font-size:15px;line-height:1.8;margin:0}
-.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.problem-visual{background:#e7efe7;border-radius:18px;min-height:355px;padding:32px;position:relative;overflow:hidden}.orbit{width:245px;height:245px;border:1px solid #b7cbb8;border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #b7cbb8;border-radius:50%;inset:28px}.orbit:after{inset:62px}.center-leaf{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;background:var(--forest);color:var(--lime);border-radius:23px;display:grid;place-items:center;font-size:35px;z-index:2}.node{position:absolute;background:#fff;border:1px solid #d8e3d9;padding:11px 14px;border-radius:9px;font-size:11px;font-weight:700;box-shadow:0 8px 25px #203e2810}.n1{top:43px;left:28px}.n2{top:63px;right:25px}.n3{bottom:48px;left:32px}.n4{bottom:38px;right:25px}
-.problem-copy h2{font-size:39px;line-height:1.12;margin:14px 0}.problem-copy p{color:var(--muted);line-height:1.85;font-size:14px}.checks{display:grid;gap:13px;margin-top:24px}.check{display:flex;gap:11px;font-size:13px;align-items:flex-start;line-height:1.6}.check i{font-style:normal;color:var(--green);font-weight:800}
-.soft-section{background:#edf3ed}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{background:#fff;border:1px solid var(--line);border-radius:13px;padding:23px;min-height:210px;transition:transform .2s,box-shadow .2s,border-color .2s}.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c7dccb}.feature-icon{width:43px;height:43px;background:#e2f3e6;color:#14764e;border-radius:12px;display:grid;place-items:center}.feature-icon svg{width:21px;height:21px}.feature h3{font-size:17px;letter-spacing:-.4px;margin:18px 0 8px}.feature p{font-size:13px;line-height:1.75;color:var(--muted);margin:0}
-.workflow{display:grid;grid-template-columns:repeat(5,1fr);gap:11px}.workflow-step{border-top:2px solid #9bc7a6;padding:18px 14px 0;position:relative}.workflow-step b{font:800 11px Manrope;color:var(--green)}.workflow-step h3{font-size:15px;letter-spacing:-.4px;margin:13px 0 7px}.workflow-step p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:34px}.role{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff}.role b{font:700 13px Manrope;display:block;margin-bottom:6px}.role span{font-size:12px;line-height:1.65;color:var(--muted)}
-.trust{background:var(--forest);color:#fff}.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.trust h2{font-size:42px;line-height:1.1;margin:15px 0}.trust p{color:#c3d7cc;line-height:1.85;font-size:14px}.trust-items{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trust-item{border:1px solid #ffffff25;border-radius:11px;padding:18px}.trust-item b{display:block;color:var(--lime);font:700 14px Manrope;margin-bottom:7px}.trust-item span{font-size:11px;color:#c3d7cc;line-height:1.7}
-.jordan-note{display:flex;gap:14px;align-items:flex-start;background:#f0f5ef;border:1px solid #dce8dd;border-radius:12px;padding:18px 20px;margin-top:28px}.jordan-note svg{width:22px;height:22px;color:var(--green);flex:none}.jordan-note b{display:block;font-size:13px;margin-bottom:5px}.jordan-note p{font-size:12px;color:var(--muted);line-height:1.7;margin:0}
-.pilot{background:#e2f1e5;border-radius:17px;padding:36px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}.pilot h2{font-size:32px;margin:10px 0}.pilot p{color:#536b5e;line-height:1.75;font-size:14px;max-width:680px;margin:0}
-.footer{background:#092820;color:#d4e2d8;padding:35px 0 26px}.footer-row{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer-links{display:flex;flex-wrap:wrap;gap:19px}.footer-links a{font-size:12px;color:#cce1d3}.footer-links a:hover{color:#fff}.footer p{font-size:11px;color:#8fa99a}.disclaimer{font-size:10px;color:#8fa99a;line-height:1.7;border-top:1px solid #ffffff1a;padding-top:18px;margin-top:24px}
-@media(max-width:900px){.hero-grid,.problem-grid,.trust-grid{grid-template-columns:1fr}.hero-grid{padding:64px 0 70px;gap:42px}.dashboard{max-width:620px;width:100%;margin:0 auto}.problem-grid{gap:36px}.feature-grid{grid-template-columns:1fr 1fr}.workflow{grid-template-columns:repeat(3,1fr);row-gap:27px}.trust-grid{gap:27px}.audience-grid{grid-template-columns:1fr 1fr}.audience-title{grid-column:1/-1}.navlinks{gap:17px}}
-@media(max-width:640px){.wrap{width:min(100% - 34px,1160px)}.site-header{height:70px}.brand{font-size:19px}.menu-toggle{display:flex}.navlinks{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px 18px;box-shadow:0 16px 25px #0b302910;align-items:stretch;flex-direction:column;gap:0}.navlinks.open{display:flex}.navlinks a:not(.btn){display:block;padding:13px 5px}.navlinks .btn{margin-top:8px}.hero-grid{padding:50px 0 55px;gap:35px}h1{font-size:43px}.lead{font-size:15px}.hero-actions{gap:9px}.hero-actions .btn{width:100%}.dash-grid{gap:5px}.metric{padding:9px}.metric b{font-size:19px}.dashboard{padding:12px}.dash-caption{font-size:9px}.audience-grid{gap:15px;padding:18px 0}.audience-item{font-size:11px}.section{padding:65px 0}.section-head{margin-bottom:27px}.problem-visual{min-height:295px}.orbit{width:215px;height:215px}.node{font-size:9px;padding:9px 10px}.n1{left:13px;top:35px}.n2{right:12px;top:52px}.n3{left:15px;bottom:36px}.n4{right:12px;bottom:29px}.problem-copy h2,.trust h2{font-size:32px}.feature-grid,.roles{grid-template-columns:1fr}.feature{min-height:0}.workflow{grid-template-columns:1fr 1fr;gap:24px 10px}.workflow-step{padding-left:10px}.trust-items{grid-template-columns:1fr 1fr}.pilot{grid-template-columns:1fr;padding:25px}.pilot h2{font-size:27px}.pilot .btn{width:100%}.footer-row{align-items:flex-start;flex-direction:column}.footer-links{gap:13px}.jordan-note{padding:15px}}
-@media(max-width:390px){h1{font-size:38px}.workflow{grid-template-columns:1fr}.trust-items{grid-template-columns:1fr}.audience-grid{grid-template-columns:1fr}.audience-title{grid-column:auto}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
+
+<style>:root{--ink:#092f29;--green:#086b4f;--muted:#49675e;--lime:#cef2ad;--line:#d9e5dc;--paper:#f8faf4;scroll-padding-top:88px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:none}
+:focus-visible{outline:3px solid #db8517;outline-offset:4px}
+.skip{position:fixed;top:-100px;background:white;padding:12px;z-index:20}.skip:focus{top:5px}
+.wrap{width:min(1180px,90%);margin:auto}
+header{position:sticky;top:0;background:#f8faf4f5;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);z-index:10}
+.bar,.brand,nav,.btn,.row,.controls,.meta,.logo,.round{display:flex;align-items:center}
+.bar,.row{justify-content:space-between;gap:16px}
+.bar{height:80px}
+.brand{font:800 24px Manrope,system-ui;letter-spacing:-1.1px;gap:10px}
+.logo{background:var(--ink);color:var(--lime);width:39px;height:39px;border-radius:12px;justify-content:center}
+svg{display:block}
+nav{gap:34px;font-weight:600;font-size:14px}
+nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;justify-content:center;gap:18px;padding:0 21px;min-height:51px;border-radius:12px;background:var(--ink);color:white;font-weight:700;font-size:15px;transition:background .2s}
+.btn:hover{background:#107359}
+.bar .btn{min-height:43px;font-size:14px;padding:0 18px}
+#menu{display:none}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%}
+.hero{padding:clamp(48px,5.3vw,86px) 0}
+.kicker{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:var(--green);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:24px;height:2px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(50px,5.45vw,76px);letter-spacing:-.065em;margin:23px 0;line-height:1.04}
+h1 span{color:var(--green)}
+p{color:var(--muted)}
+.lead{font-size:clamp(17px,1.39vw,20px);max-width:490px}
+.actions{display:flex;align-items:center;gap:26px;margin:32px 0 19px;flex-wrap:wrap}
+.textlink{font-size:15px;font-weight:700;display:inline-flex;gap:10px;align-items:center}
+.textlink:hover{text-decoration:underline}
+.meta{gap:7px;color:var(--muted);font-size:13px}
+.scene{position:relative;background:#dcebdd;border-radius:32px;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;padding:0 6% 6%;aspect-ratio:1.08;min-height:450px}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.preview{width:100%;background:#fffef9;border-radius:20px;box-shadow:0 15px 32px #02251e33;padding:21px 24px}
+.controls{gap:7px}
+.round{justify-content:center;border-radius:50%;border:1px solid #cedcd2;width:37px;height:37px}
+.round:hover{background:#e4f5d6}
+.sample{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+#counter{font-size:13px;margin-right:5px;font-variant-numeric:tabular-nums}
+#caseTitle{font-size:21px;letter-spacing:-.7px;margin:8px 0 4px}
+#business{font-size:14px}
+.readiness{margin:17px 0 12px;font-size:13px;font-weight:600}
+.track{background:#e0e9de;border-radius:8px;overflow:hidden;height:7px;margin-top:7px}
+#fill{background:#07835d;height:100%;width:70%;border-radius:inherit}
+#open{color:var(--green);font-size:14px}
+.band{background:#e7efe4;border-block:1px solid var(--line)}
+.band .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:26px 0}
+.band a{display:flex;align-items:center;gap:12px;font-weight:700;font-size:15px}
+.band svg{color:var(--green)}
+.band a:hover{color:var(--green)}
+.block{padding:clamp(64px,7vw,106px) 0}
+h2{font-size:clamp(34px,3.6vw,50px);letter-spacing:-.055em;margin:16px 0 23px}
+h3{font-size:22px;letter-spacing:-.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px}
+.grid article{border:1px solid var(--line);background:white;border-radius:20px;padding:28px;display:flex;align-items:flex-start;flex-direction:column}
+.grid h3{margin:28px 0 12px}
+.grid p{margin-bottom:24px}
+.grid a{margin-top:auto;color:var(--green)}
+.tile{border-radius:14px;color:#08604a;background:#e7f4da;padding:13px}
+.grid article:nth-child(2) .tile{background:#faedd4;color:#90591d}
+.grid article:last-child .tile{background:#e0efeb}
+.dark,footer{background:var(--ink);color:white}
+.dark .kicker,.dark a.textlink{color:var(--lime)}
+.dark p{color:#c0d7cf}
+.dark .textlink{margin-top:24px}
+details{border-bottom:1px solid #ffffff38}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:18px;font-weight:700;padding:19px 0;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;font-size:23px;font-weight:400}
+details[open] summary:after{content:'−'}
+summary span{font-size:13px;color:var(--lime)}
+details p{padding:0 0 22px 36px}
+#governance details{border-color:var(--line)}
+#governance details p{padding-left:0}
+.cta{position:relative;overflow:hidden;isolation:isolate;background:var(--lime);padding:46px;border-radius:26px;margin-bottom:76px}
+.cta h2{margin:0;font-size:clamp(30px,3.2vw,45px);max-width:600px}
+.cta .btn{flex-shrink:0}
+.cta:after{content:'';position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 42% 150% at 102% 152%,transparent 0 12px,#086b4f29 13px,transparent 14px);mask-image:linear-gradient(90deg,transparent 42%,black)}
+footer{padding:40px 0}
+footer .logo{color:var(--ink);background:var(--lime)}
+footer p{color:#bfd2c9;font-size:13px;border-top:1px solid #ffffff29;padding-top:24px;margin-top:28px}
+footer .row{flex-wrap:wrap}
+@media(max-width:990px){
+.hero{gap:4%}.scene{min-height:420px}.preview{padding:16px}
+.actions{gap:16px}.actions .btn{padding:0 15px;gap:9px}
+nav{gap:18px}.grid article{padding:20px}.band .wrap{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:840px){
+.hero,.split,.grid{grid-template-columns:1fr;gap:32px}
+.hero,.split{max-width:630px}
+h1{font-size:clamp(46px,9vw,66px)}
+.lead{max-width:none}.scene{aspect-ratio:1.28;min-height:415px}
+.grid{gap:14px}.grid h3{margin-top:18px}
+.cta{flex-direction:column;align-items:flex-start;gap:26px;padding:30px}
+.bar{height:68px;gap:10px}.bar .brand{margin-right:auto}.bar .btn{min-height:40px;padding:0 13px;gap:8px}
+#menu{display:flex;flex-shrink:0}
+nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:14px 5% 24px;box-shadow:0 20px 24px #092f291a}
+nav.open{display:grid;gap:0}nav a{padding:13px 0;border-top:1px solid var(--line)}
+}
+@media(max-width:520px){
+.brand{font-size:19px;gap:7px}.logo{width:33px;height:33px}.bar .btn{font-size:13px}.bar .btn svg{display:none}
+.hero{padding:38px 0;gap:28px}h1{margin:17px 0;font-size:clamp(39px,11vw,54px)}.lead{font-size:16px}
+.actions{margin:24px 0 15px}.textlink,.actions .btn{font-size:14px}
+.scene{min-height:370px;border-radius:23px;padding:0 4% 4%}.preview{border-radius:16px}
+#caseTitle{font-size:18px}#business,.sample{letter-spacing:0}.sample{font-size:11px}
+.band .wrap{gap:17px 8px}.band a{font-size:13px;gap:7px}.band svg{width:19px;flex:none}
+.kicker{font-size:11px}.grid article{padding:24px}.cta{margin-bottom:48px}
+}
+@media(max-width:365px){.bar .btn{padding:0 9px}.wrap{width:93%}.bar{gap:5px}.sample{max-width:90px}.preview{padding:13px}.actions{gap:13px}.actions .btn{padding:0 11px}.band a{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#fill{transition:width .32s}}
+</style></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="wrap nav">
-<a class="brand" href="/" aria-label="GreenBridge home"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18.5C8 18.5 10.5 16 12 12.5C13.5 9 16 6.5 21 5.5C20 10.5 17.5 13 14 14.5C10.5 16 8 18.5 8 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18.5L8 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>GreenBridge<small>GREEN FINANCE INFRASTRUCTURE</small></span></a>
-<nav class="navlinks" id="siteNav" aria-label="Main navigation"><a href="#platform">Platform</a><a href="#workflow">How it works</a><a href="#governance">Governance</a><a class="btn" href="/app/">Explore demo <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav>
-<button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+<header><div class="wrap bar"><a class="brand" href="/"><span class="logo"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20 15 9M6 18C-1 4 14 7 20 3c0 11-2 19-14 15Z"/></svg></span>GreenBridge</a>
+<nav id="nav" aria-label="Main"><a href="#platform">Platform</a><a href="#workflow">How it works</a><a href="#governance">Governance</a></nav>
+<a class="btn" href="/app/">Open demo <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+<button class="round" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap hero-grid"><div><span class="eyebrow">A clearer path to sustainable finance</span><h1>Make green finance <em>actionable.</em></h1><p class="lead">Bring activity screening, supporting evidence, human review and impact monitoring into one structured workspace — designed around the way financial institutions work.</p><div class="hero-actions"><a class="btn light" href="/app/">Explore the interactive demo <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="btn outline" href="#workflow">See how it works <span aria-hidden="true">↓</span></a></div><div class="hero-note"><span></span> Concept prototype · Jordan-first context · Human-led decisions</div></div>
-<div class="hero-visual"><div class="dashboard" aria-label="Illustrative GreenBridge portfolio dashboard preview"><div class="dash-head"><div>Portfolio intelligence<small>Bank workspace / Green finance</small></div><span class="demo-chip">SAMPLE DATA</span></div><div class="dash-grid"><div class="metric"><small>Cases in pipeline</small><b>128</b><span>Illustrative only</span></div><div class="metric"><small>Evidence ready</small><b>76%</b><span>Workflow indicator</span></div><div class="metric"><small>Impact tracked</small><b>42</b><span>Sample projects</span></div></div><div class="chart-box"><div class="chart-title"><span>Illustrative emissions trajectory</span><span>↓ 24% target</span></div><div class="bars" aria-hidden="true"><i style="height:88%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:54%"></i><i style="height:45%"></i><i style="height:36%"></i></div><div class="chart-labels"><span>Baseline</span><span>Year 1</span><span>Year 2</span><span>Year 3</span><span>Target</span></div></div><div class="case-row"><span><strong>Rooftop solar PV</strong><small>Evidence review · Sample case</small></span><span class="review-chip">Human review</span></div></div><p class="dash-caption">Illustrative interface and figures — not actual bank or customer data.</p></div></div></section>
-<section class="audience-strip" aria-label="Teams supported"><div class="wrap audience-grid"><span class="audience-title">Designed for connected teams</span><span class="audience-item"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M7 8l-3 6h6L7 8Zm10 0-3 6h6l-3-6ZM7 21h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sustainability</span><span class="audience-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 20V7l8-4 8 4v13M8 20v-6h8v6M8 9h.01M12 9h.01M16 9h.01" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Credit & relationship teams</span><span class="audience-item"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Portfolio & impact</span></div></section>
-<section class="section"><div class="wrap problem-grid"><div class="problem-visual" aria-hidden="true"><div class="orbit"></div><div class="center-leaf">↗</div><span class="node n1">Eligibility criteria</span><span class="node n2">Evidence trail</span><span class="node n3">Human decisions</span><span class="node n4">Impact follow-up</span></div><div class="problem-copy"><span class="eyebrow">The opportunity</span><h2>Good intentions need a better operating system.</h2><p>Green-finance teams connect activity eligibility, technical documents, safeguards, internal approvals and post-financing outcomes. When those steps are spread across disconnected files and processes, it becomes harder to build a consistent, reviewable picture.</p><p>GreenBridge brings those steps into one structured workspace — helping teams see what is known, what is missing and what needs expert attention.</p><div class="checks"><div class="check"><i>✓</i><span>Apply screening criteria more consistently.</span></div><div class="check"><i>✓</i><span>Keep evidence connected to each financing case.</span></div><div class="check"><i>✓</i><span>Preserve human accountability at every decision point.</span></div></div></div></div></section>
-<section class="section soft-section" id="platform"><div class="wrap"><div class="section-head"><span class="eyebrow">The platform</span><h2>One connected workflow. Clearer decisions at every step.</h2><p>A modular workspace for teams assessing green-finance opportunities — designed to complement existing bank processes, not replace credit authority or specialist judgment.</p></div><div class="feature-grid">
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4M8 11l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Activity screening</h3><p>Map proposed activities against relevant green criteria and capture the rationale behind each preliminary assessment.</p></article>
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Evidence readiness</h3><p>Organise technical documents, identify missing items and maintain a traceable evidence checklist for every case.</p></article>
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 20 6v5c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6zM8.5 12l2.2 2.2 4.8-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Safeguard review</h3><p>Bring do-no-significant-harm and minimum-safeguard checks into a visible, reviewable process.</p></article>
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M7 8l-3 6h6L7 8Zm10 0-3 6h6l-3-6ZM7 21h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Human-in-the-loop</h3><p>Route cases for qualified review, record decisions and keep accountability with the financial institution.</p></article>
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 13h3l1.2-2.5L14 15l1-2h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Impact monitoring</h3><p>Structure post-financing indicators and follow-up evidence to support transparent impact reporting.</p></article>
-<article class="feature"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Portfolio visibility</h3><p>Give teams a consolidated view of pipeline status, outstanding evidence and monitored projects.</p></article>
+<section class="wrap hero">
+<div><div class="kicker">Green finance for banks in Jordan</div>
+<h1>Green lending,<br><span>case by case.</span></h1>
+<p class="lead">Screen projects, spot missing evidence and track environmental impact in one workspace. Your bank keeps the final say.</p>
+<div class="actions"><a href="/app/" class="btn">Explore demo <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="textlink" href="#workflow">How it works <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a></div>
+<div class="meta"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg> Synthetic data only · No sign-up required</div>
+</div>
+<div class="scene" role="region" aria-label="Sample financing cases">
+<svg class="art" aria-hidden="true" viewBox="0 0 600 550" preserveAspectRatio="xMidYMin slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8daca"/><stop offset=".4" stop-color="#fbf1c8"/></linearGradient>
+<linearGradient id="hill" x2=".8" y2="1"><stop stop-color="#228067"/><stop offset="1" stop-color="#073d34"/></linearGradient>
+<pattern id="cells" width="19" height="14" patternUnits="userSpaceOnUse"><rect width="19" height="14" fill="#123f46" stroke="#a4dccc" stroke-width="1.1"/><path d="M5 0v14m9-14v14" stroke="#377077" stroke-width=".8"/></pattern>
+<g id="panels"><path d="M18 46v35m111-35v26" stroke="#143e34" stroke-width="6"/><rect width="152" height="56" fill="url(#cells)" stroke="#ccedce" stroke-width="3"/><path d="M76 0v56" stroke="#ccedce" stroke-width="3"/></g>
+<g id="wind"><path d="M-1.6 0h3L4 118h-8Z" fill="#fffef1"/><g fill="#fffef1" transform="rotate(14)"><path id="blade" d="M0 0Q-7-11 0-73Q4-60 3-21Z"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="5"/></g><circle r="2" fill="#628b78"/></g>
+<path id="tree" d="M0 0Q-12 0-6-45Q0-96 6-45Q12 0 0 0" fill="#115140"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v550H0z"/>
+<circle cx="432" cy="106" r="69" fill="#fff2bb"/>
+<g stroke="#fff9d8" opacity=".65" fill="none"><circle cx="432" cy="106" r="81"/><circle cx="432" cy="106" r="96"/></g>
+<path d="M-10 103h94q17-18 42 0h74M376 85h77q14-20 37 0h121" stroke="white" stroke-width="3" opacity=".64" fill="none"/>
+<path d="M0 187 95 125l66 24 44-16 49 15 60-29 64 22 90-44 73 35 59-19v225H0" fill="#a4bf92"/>
+<path d="M0 151q91-31 212 22T454 153L600 117v300H0" fill="#74a688"/>
+<use href="#wind" transform="translate(255 109) scale(.61)"/><use href="#wind" transform="translate(164 95)"/><use href="#wind" transform="translate(65 124) scale(.55)"/>
+<path d="M0 159Q98 141 240 195T600 160V360H0" fill="#c4da8c"/>
+<path d="M0 171Q123 147 317 235L0 345" fill="#5d9a57"/>
+<path d="M600 151Q476 127 267 221L0 297v253h600" fill="#85b363"/>
+<path d="M600 177Q495 141 266 238M600 186Q493 150 266 247M600 198Q490 162 266 259" fill="none" stroke="#bcd980" stroke-width="4"/>
+<use href="#tree" transform="translate(532 202)"/><use href="#tree" transform="translate(554 203) scale(.72)"/><use href="#tree" transform="translate(318 222) scale(.5)"/>
+<path d="M0 187Q112 174 301 255Q464 179 600 195V550H0" fill="url(#hill)"/>
+<use href="#panels" transform="matrix(.74 -.08 .28 .72 337 213)"/><use href="#panels" transform="matrix(.74 -.08 .28 .72 456 200)"/>
+<use href="#panels" transform="matrix(.94 .13 -.35 .92 12 181)"/><use href="#panels" transform="matrix(.94 .13 -.35 .92 163 202)"/>
+<path d="M0 239Q204 308 361 259T600 232V550H0" fill="url(#hill)"/>
+<path d="M302 66q7-3 12 4 2-9 12-10m-49 26q5-3 10 3 2-7 9-7" fill="none" stroke="#28584b" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div class="preview">
+<div class="row"><span class="sample">Sample application</span><div class="controls"><span id="counter">1 / 3</span><button class="round" id="prev" aria-label="Previous sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M15 6l-6 6 6 6"/></svg></button><button class="round" id="next" aria-label="Next sample"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+<div aria-live="polite" aria-atomic="true">
+<h3 id="caseTitle">Rooftop solar PV</h3><p id="business">Zarqa food processor · JOD 18,500</p>
+<div class="readiness"><div class="row">Evidence readiness <b id="percent">70%</b></div><div class="track"><div id="fill"></div></div></div>
+<a class="textlink" id="open" href="/app/#case/GB-002">Review sample case <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div></div></div>
+</section>
+<div class="band"><div class="wrap"><a href="/app/#new"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3 3 3 5-6"/></svg> Project screening</a><a href="/app/#cases/1"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h7m-7 4h5"/></svg> Evidence checks</a><a href="/app/#cases/0"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14 21v-2a6 5 0 0 0-12 0v2M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4q6 3 0 7m1 4q5 1 5 6"/></svg> Bank review</a><a href="/app/#impact"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16l5-6 3 2 6-8M16 4h5v5"/></svg> Impact tracking</a></div></div>
+<section class="wrap block" id="platform">
+<div class="kicker">The platform</div><h2>One case, three perspectives.</h2>
+<div class="grid">
+<article><div class="tile"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-3 3 3 5-6"/></svg></div><h3>Relationship teams</h3><p>Enter the financing request and compare energy use before and after the project. See estimated savings as you type.</p><a class="textlink" href="/app/#new">Start a screening <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article>
+<article><div class="tile"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h7m-7 4h5"/></svg></div><h3>Sustainability teams</h3><p>Find applications with missing documents. Check the project’s environmental and social safeguards before bank review.</p><a class="textlink" href="/app/#cases/1">Check pending evidence <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article>
+<article><div class="tile"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 3v18h18M7 16l5-6 3 2 6-8M16 4h5v5"/></svg></div><h3>Portfolio teams</h3><p>Compare projected energy savings with simulated monitoring data. See which projects still need follow-up.</p><a class="textlink" href="/app/#impact">View impact tracker <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></article>
+</div></section>
+<section id="workflow" class="dark block"><div class="wrap split">
+<div><div class="kicker">How it works</div><h2>Follow a solar project in Zarqa.</h2><p>A food processor requests JOD 18,500 for rooftop solar. Three of four documents are in place. What does the bank need next?</p><a class="textlink" href="/app/#case/GB-002">Inspect the example <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div>
+<details name="steps"><summary><span>01</span>Capture the request</summary><p>Record the business, activity and financing amount. The sample facility uses 98,000 kWh of grid electricity a year.</p></details>
+<details name="steps"><summary><span>02</span>Screen the activity</summary><p>The project would reduce grid use to 70,000 kWh a year. Review the estimated reduction of 28,000 kWh against the bank’s criteria.</p></details>
+<details open name="steps"><summary><span>03</span>Identify the evidence gap</summary><p>The environmental safeguards document is missing. Request evidence on climate exposure and waste handling before completing the “do no significant harm” check.</p></details>
+<details name="steps"><summary><span>04</span>Send for human review</summary><p>Once all checks pass and the evidence is complete, the case can move to a bank specialist. Screening alone cannot approve a loan.</p></details>
+<details name="steps"><summary><span>05</span>Monitor the outcome</summary><p>After financing, a bank would compare meter readings with the baseline. The demo uses simulated monitoring to illustrate this step.</p></details>
 </div></div></section>
-<section class="section" id="workflow"><div class="wrap"><div class="section-head"><span class="eyebrow">How it works</span><h2>From financing opportunity to monitored outcome.</h2><p>A guided sequence makes the process easier to follow, document and improve.</p></div><div class="workflow"><div class="workflow-step"><b>01 / INTAKE</b><h3>Capture the case</h3><p>Record the applicant, activity, financing purpose and project context.</p></div><div class="workflow-step"><b>02 / SCREEN</b><h3>Assess eligibility</h3><p>Review activity criteria and document preliminary alignment.</p></div><div class="workflow-step"><b>03 / EVIDENCE</b><h3>Check readiness</h3><p>Identify required evidence, gaps and safeguard considerations.</p></div><div class="workflow-step"><b>04 / REVIEW</b><h3>Human decision</h3><p>Support authorised specialists with a traceable review record.</p></div><div class="workflow-step"><b>05 / MONITOR</b><h3>Track impact</h3><p>Follow indicators and supporting evidence after financing.</p></div></div><div class="roles"><div class="role"><b>For sustainability teams</b><span>Make taxonomy-related screening, safeguards and impact evidence easier to organise.</span></div><div class="role"><b>For credit and relationship teams</b><span>Understand case readiness and outstanding information without losing the existing credit process.</span></div><div class="role"><b>For portfolio teams</b><span>Track project status and separate projections from verified post-financing outcomes.</span></div></div></div></section>
-<section class="section trust" id="governance"><div class="wrap trust-grid"><div><span class="eyebrow">Responsible by design</span><h2>Trust is built into the workflow.</h2><p>GreenBridge is conceived as decision support for financial institutions. It makes criteria, evidence and review status visible while keeping lending decisions, taxonomy interpretation and final approvals with the appropriate people and institutions.</p><a class="btn light" href="/app/">See the demo in action <span aria-hidden="true">↗</span></a></div><div class="trust-items"><div class="trust-item"><b>Human authority</b><span>No automated lending decisions or claims of regulatory certification.</span></div><div class="trust-item"><b>Evidence first</b><span>Assessments remain connected to their supporting documentation.</span></div><div class="trust-item"><b>Transparent status</b><span>Missing information and pending reviews are visible, not hidden.</span></div><div class="trust-item"><b>Privacy-aware</b><span>The current prototype uses synthetic demonstration data only.</span></div></div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Initial market context</span><h2>Designed with Jordan's green-finance landscape in mind.</h2><p>The concept explores how a bank-led workflow could support green-finance screening and monitoring in Jordan, while leaving policy interpretation and final validation to qualified institutions.</p></div><div class="jordan-note"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.4 7-10a7 7 0 1 0-14 0c0 5.6 7 10 7 10Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="11" r="2.2" stroke="currentColor" stroke-width="1.7"/></svg><div><b>Jordan-first concept · Subject to validation</b><p>Any use of the Jordan National Green Taxonomy, activity thresholds, safeguards or emissions factors must be validated against current official sources and the participating bank's approved methodology.</p></div></div></div></section>
-<section class="section" style="padding-top:0"><div class="wrap"><div class="pilot"><div><span class="eyebrow">Explore the concept</span><h2>See how a green-finance case moves forward.</h2><p>Explore the interactive GreenBridge prototype, review sample applications, test a new screening workflow and see how evidence readiness and impact monitoring fit together.</p></div><a class="btn" href="/app/">Open interactive demo <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="block wrap split" id="governance">
+<div><div class="kicker">Governance</div><h2>Who makes the decision?</h2><p>The bank retains authority over eligibility, lending and final approval. GreenBridge shows reviewers which checks are complete and where more information is needed.</p></div>
+<div><details open><summary>What does readiness mean?</summary><p>Each of three screening checks contributes 20 points. Each of four accepted documents adds 10. A score of 100 means the case is ready for human review. It says nothing about creditworthiness.</p></details>
+<details><summary>How does this apply in Jordan?</summary><p>This concept explores a workflow for Jordanian banks. Participating institutions would need to validate Jordan National Green Taxonomy criteria, safeguards, thresholds and emissions factors against official sources and their approved methodology.</p></details>
+<details><summary>Can I use real customer information?</summary><p>Use fictional examples only. Changes stay in this browser and may change the sample cases you see in the workspace. The prototype has no live bank connection.</p></details>
+</div></section>
+<section class="wrap cta row"><h2>Try your first green finance screening.</h2><a class="btn" href="/app/#new">Start a sample case <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-row"><a class="brand" href="/" style="color:#fff"><span class="brandmark">↗</span><span>GreenBridge<small style="color:#a6bcb0">GREEN FINANCE INFRASTRUCTURE</small></span></a><div class="footer-links"><a href="/app/">Interactive demo</a><a href="#platform">Platform</a><a href="#governance">Governance</a><a href="https://github.com/samertall/greenbridge" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.samertall.com/" target="_blank" rel="noreferrer">Samer Tallauze</a></div></div><div class="disclaimer">GreenBridge is an early-stage concept and demonstration prototype. It is not a bank, lender, credit decision engine, taxonomy certifier or regulatory authority. Portfolio figures and dashboard visuals are illustrative only and do not represent actual customers, transactions, emissions reductions or verified impact. Any future deployment requires institutional validation, expert review, appropriate data protection controls and an agreed operating scope.</div></div></footer>
+<footer><div class="wrap"><div class="row"><a class="brand" href="/"><span class="logo"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20 15 9M6 18C-1 4 14 7 20 3c0 11-2 19-14 15Z"/></svg></span>GreenBridge</a><div class="row"><a href="/app/">Demo</a><a href="/app/#method">Methodology</a><a href="https://github.com/samertall/greenbridge">GitHub</a></div><a href="https://www.samertall.com/">Samer Tallauze ↗</a></div>
+<p>GreenBridge is an early-stage concept prototype. All applications, figures and outcomes are illustrative. GreenBridge does not issue credit decisions, certify taxonomy alignment or verify emissions reductions. Deployment would require institutional validation, expert review and appropriate data protection controls.</p></div></footer>
 <script>
-const menuToggle=document.getElementById("menuToggle");const siteNav=document.getElementById("siteNav");
-menuToggle.addEventListener("click",()=>{const open=siteNav.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation")});
-siteNav.addEventListener("click",event=>{if(event.target.closest("a")){siteNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation")}});
+const byId=id=>document.getElementById(id);
+const menu=byId('menu'),nav=byId('nav');
+function expand(open){
+ nav.classList.toggle('open',open);
+ menu.setAttribute('aria-expanded',String(open));
+}
+menu.onclick=()=>{expand(!nav.classList.contains('open'));if(nav.classList.contains('open'))nav.querySelector('a').focus()};
+document.addEventListener('click',e=>{if(!menu.contains(e.target))expand(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){expand(false);menu.focus()}});
+document.addEventListener('focusin',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))expand(false)});
+const examples=[
+ ['002','Rooftop solar PV','Zarqa food processor · JOD 18,500',70],
+ ['003','Energy efficiency retrofit','Irbid retail space · JOD 8,500',10],
+ ['001','Rooftop solar PV','Amman print workshop · JOD 12,000',100]
+];
+let current=0;
+function show(delta){
+ current=(current+delta+examples.length)%examples.length;
+ const [id,title,name,score]=examples[current];
+ byId('counter').textContent=(current+1)+' / '+examples.length;
+ byId('caseTitle').textContent=title;
+ byId('business').textContent=name;
+ byId('percent').textContent=byId('fill').style.width=score+'%';
+ byId('open').href='/app/#case/GB-'+id;
+}
+byId('next').onclick=()=>show(1);
+byId('prev').onclick=()=>show(-1);
 </script>
-</body>
-</html>
+</body></html>
