@@ -84,36 +84,174 @@ td{padding:13px 12px;color:#43594d;font-size:11px;line-height:1.5}td b{color:#1e
 @media(max-width:380px){.kpi-grid{grid-template-columns:1fr}.top .tag{max-width:120px;white-space:normal}.top .tag:before{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 
-</style></head><body><a class="skip-link" href="#view">Skip to workspace</a><div class="app"><aside id="sidebar"><a class="brand" href="/" aria-label="GreenBridge home"><div class="mark" aria-hidden="true">↗</div><div><strong>GreenBridge</strong><small>GREEN FINANCE STUDIO</small></div></a><div class="workspace-switcher">Bank workspace<small>Jordan · Demonstration sandbox</small></div><nav class="nav" aria-label="Workspace navigation"><p class="nav-label">WORKSPACE</p><button data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</button><button data-nav="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 13h6M10 17h6"/></svg> Applications</button><button data-nav="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New screening</button><p class="nav-label" style="margin-top:18px">INSIGHTS & CONTROL</p><button data-nav="impact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg> Impact tracker</button><button data-nav="method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg> Methodology</button></nav><div class="asidebottom"><b>Demo environment</b>All records are synthetic. No real customer data, bank connections, credit decisions or regulatory approvals.<a href="/">← Back to website</a></div></aside><main class="main"><div class="main-shell"><header class="top"><div class="top-left"><button class="mobile-menu" id="menuToggle" type="button" aria-label="Open workspace navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="breadcrumb"><span>Workspace</span><span>/</span><strong>Green finance</strong></div></div><div class="top-right"><span class="tag">Demonstration environment</span><span class="user-chip" aria-label="Samer Tallauze workspace demo">ST</span></div></header><div class="container" id="view" tabindex="-1" aria-live="polite"></div></div></main></div>
+:root{--bg:#f4f7f6;--line:#dfe7e4;--muted:#536860;--shadow:0 2px 4px #0b3a2905}
+html{scroll-behavior:auto}
+aside{overflow-y:auto;z-index:25;background:#092f29}
+.nav{flex-direction:column;overflow:visible}
+.nav button{font-size:14px}
+.nav .active,.nav .active:hover{background:#cef2ad;color:#113d2f;box-shadow:none}
+.nav .active svg{color:inherit}
+.mark{background:#cef2ad}
+.workspace-switcher small,.asidebottom,.top .tag{font-size:12px}
+.top .tag{white-space:nowrap}
+.heading{align-items:center}
+.heading h1,.card h2,.kpi strong{font-family:inherit}
+.heading .subtitle,.muted,.form-section>p,.field label,.notice,.inlinehelp,.foot,.kpi small,td,th{color:#526861}
+.primary{background:#076948;font-size:14px}
+.link,.field label,.form-section>p,.formnote,.notice,.muted,.secondary,.filter,.kpi label,td,td b{font-size:13px}
+.link{text-decoration:none}
+.link:hover{text-decoration:underline}
+.foot,.inlinehelp,.kpi small,td .muted{font-size:12px}
+.stats{grid-template-columns:1.14fr 1fr 1fr 1fr;margin-bottom:18px}
+.stat{text-align:left;color:var(--ink);position:relative;overflow:hidden;isolation:isolate;transition:box-shadow .15s,border-color .15s}
+.stat:hover{border-color:#73a490;box-shadow:0 4px 14px #14392e10}
+.stat>span{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}
+.stat svg{color:#077756}
+.stat strong{display:block;font-size:clamp(24px,2vw,32px);margin:12px 0 3px;letter-spacing:-1px;overflow-wrap:anywhere}
+.stat em{font:600 14px system-ui;letter-spacing:0}
+.stat small,.task small,.ring small{font-size:12px;color:#586c65}
+.stat:first-child{background:#0b493b;color:white;border-color:transparent}
+.stat:first-child small,.stat:first-child svg,.stat:first-child em{color:#cef2ad}
+.stat:first-child:after{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse 66% 90% at 122% 117%,transparent 0 7px,#a0f5b64a 8px,transparent 9px);mask-image:linear-gradient(110deg,transparent 40%,black)}
+.panels{grid-template-columns:1.08fr 1fr;margin-bottom:18px}
+.panels h2,.recent h2{font-size:17px;margin:0}
+.panels section{display:flex;flex-direction:column;gap:10px}
+.distribution{display:flex;align-items:center;gap:5%;flex:1;min-height:154px}
+.ring{width:36%;max-width:160px;position:relative;text-align:center}
+.ring svg{display:block;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;align-content:center;font-weight:750;font-size:26px}
+.ring small{font-weight:500;font-size:11px}
+.legend{flex:1}
+.legend button,.task{display:flex;align-items:center;width:100%;text-align:left;padding:12px 2px;gap:9px;color:#28463c;font-size:13px;border-bottom:1px solid #edf1ef}
+.legend button:hover,.task:hover,tbody tr:hover{background:#f2f8f4}
+.legend button:last-child,.task:last-child{border:0}
+.legend b,.segments{margin-left:auto}
+.legend i{border-radius:50%;width:9px;height:9px;flex:none}
+.legend svg,.task svg{color:#658477;flex:none;width:16px}
+.task small{display:block;margin-top:5px}
+.task span:first-child,td,.hero h2{overflow-wrap:anywhere}
+.segments{display:flex;gap:3px}
+.segments i{width:13px;height:6px;background:#e1eae6;border-radius:2px}
+.segments .filled{background:#16966a}
+.recent>.row{margin-bottom:14px}
+.pill{border-radius:20px;font-size:12px}
+.banner{font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{max-width:100%}
+#savings{display:block;margin:10px 0;color:#086747;font-size:14px;font-weight:650}
+@media(max-width:1140px){
+.panels{grid-template-columns:1fr}
+.distribution{gap:9%;justify-content:center}
+.legend{max-width:420px}
+.stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1020px){
+.tablewrap:has([data-case]){border:0}
+table:has([data-case]),table:has([data-case]) tbody{display:block;min-width:0;width:100%}
+table:has([data-case]) thead{display:none}
+tr:has([data-case]){display:grid;grid-template-columns:1fr auto;align-items:center;padding:14px 0;gap:7px;border-top:1px solid var(--line)}
+tr:has([data-case]) td{padding:0;border:0}
+tr:has([data-case]) td:nth-child(2){grid-column:1/-1;grid-row:2}
+tr:has([data-case]) td:nth-child(3){grid-area:1/2;text-align:right;font-weight:650}
+tr:has([data-case]) td:nth-child(5){text-align:right}
+tr:has([data-case]) td:last-child{grid-column:1/-1}
+td .link{width:100%;background:#edf6ee;padding:10px;border-radius:8px}
+}
+@media(max-width:820px){
+.fields{grid-template-columns:1fr}
+.heading,.hero{flex-direction:column;align-items:flex-start}
+.distribution{flex-direction:column;gap:8px}
+.legend{width:100%}
+.ring{width:140px}
+.steps{flex-wrap:wrap}
+}
+@media(max-width:680px){
+aside{visibility:hidden;box-shadow:none}
+.sidebar-open aside{visibility:visible}
+.top{padding:0 14px}
+.breadcrumb span{display:none}
+.breadcrumb strong{font-size:13px}
+.stats{gap:10px}
+.stat{padding:13px 11px}
+.stat strong{font-size:22px}
+.stat>span{gap:5px;font-size:12px}
+.stat small{font-size:11px}
+.stat em{font-size:11px}
+.segments i{width:8px}
+.filters .filter{flex:1 1 100%}
+.filter,.field input,.field select{font-size:16px}
+.steps span{font-size:11px}
+.top .tag{font-size:10px}
+}
+@media(max-width:365px){.stat svg,.segments{display:none}}
+#view:focus{outline:none}
+#rows table{min-width:0}
+aside .mobile-menu{flex-shrink:0}
+.nav-label{color:#aac8bc}
+.nav button.active:focus-visible{outline-color:white}
+.section,.hero>div,.task span{min-width:0}
+@media(max-width:680px){.nav{flex-shrink:0}.asidebottom{margin-top:20px}}
+</style></head><body><a class="skip-link" href="#view">Skip to workspace</a><div class="app"><aside id="sidebar"><a class="brand" href="/" aria-label="GreenBridge home"><div class="mark" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 20 15 9M6 18C-1 4 14 7 20 3c0 11-2 19-14 15Z"/></svg></div><div><strong>GreenBridge</strong><small>GREEN FINANCE STUDIO</small></div></a><div class="workspace-switcher">Bank workspace<small>Jordan · Green lending</small></div><nav class="nav" aria-label="Workspace navigation"><p class="nav-label">WORKSPACE</p><button data-nav="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Overview</button><button data-nav="cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 13h6M10 17h6"/></svg> Applications</button><button data-nav="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New screening</button><p class="nav-label" style="margin-top:18px">INSIGHTS & CONTROL</p><button data-nav="impact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg> Impact tracker</button><button data-nav="method"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M5 10h14M5 15h14M5 20h14"/></svg> Methodology</button></nav><div class="asidebottom"><b>Demo environment</b>All records are synthetic. No real customer data, bank connections, credit decisions or regulatory approvals.<a href="/">← Back to website</a></div></aside><main class="main"><div class="main-shell"><header class="top"><div class="top-left"><button class="mobile-menu" id="menuToggle" type="button" aria-label="Open workspace navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><div class="breadcrumb"><span>Workspace</span><span>/</span><strong>Green finance</strong></div></div><div class="top-right"><span class="tag">Sandbox · Synthetic data</span><span class="user-chip" aria-label="Samer Tallauze workspace demo">ST</span></div></header><div class="container" id="view" tabindex="-1" aria-live="polite"></div></div></main></div>
 <script>
 const seed=[{id:"GB-001",name:"Amman print workshop",project:"Rooftop solar PV",amount:12000,baseline:60000,after:42000,factor:.5,tariff:.1,sc:"pass",dnsh:"pass",mss:"pass",docs:[true,true,true,true],stage:"Monitored",measured:true,notes:"Illustrative complete evidence. Bank officer review simulated."},{id:"GB-002",name:"Zarqa food processor",project:"Rooftop solar PV",amount:18500,baseline:98000,after:70000,factor:.5,tariff:.1,sc:"pass",dnsh:"pending",mss:"pass",docs:[true,true,false,true],stage:"Evidence review",measured:false,notes:"Climate exposure and waste evidence outstanding."},{id:"GB-003",name:"Irbid retail space",project:"Energy efficiency retrofit",amount:8500,baseline:42000,after:33000,factor:.5,tariff:.1,sc:"pending",dnsh:"pending",mss:"pending",docs:[true,false,false,false],stage:"Draft",measured:false,notes:"Activity mapping needs a bank-approved rule."}];
 let cases;try{cases=JSON.parse(localStorage.getItem("greenbridge-v1"))||structuredClone(seed);if(!Array.isArray(cases))cases=structuredClone(seed)}catch{cases=structuredClone(seed)}; const el=document.getElementById("view");
 const fmt=(n,d=0)=>Number(n).toLocaleString("en-JO",{maximumFractionDigits:d,minimumFractionDigits:d}); const money=n=>"JOD "+fmt(n); const esc=v=>String(v??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); const kwh=c=>Math.max(0,c.baseline-c.after); const tonnes=c=>kwh(c)*c.factor/1000; const status=c=>[c.sc,c.dnsh,c.mss].includes("fail")?"Not aligned":[c.sc,c.dnsh,c.mss].every(x=>x==="pass")&&c.docs.every(Boolean)?"Ready for bank review":"Pending evidence";const color=c=>status(c)==="Not aligned"?"red":status(c)==="Ready for bank review"?"green":"amber";const readiness=c=>([c.sc,c.dnsh,c.mss].filter(x=>x==="pass").length*20+c.docs.filter(Boolean).length*10);
 function save(){try{localStorage.setItem("greenbridge-v1",JSON.stringify(cases))}catch{}}
-function go(route){location.hash=route;if(location.hash==="#"+route)render()}
+function go(route){if(location.hash==="#"+route)render();else location.hash=route}
 function head(title,sub,button=""){
-return '<div class="banner" role="note"><b>Sandbox only</b><span> Synthetic records and illustrative calculations. All screening outcomes require qualified bank review; no lending decision or official taxonomy certification is made here.</span></div><div class="heading"><div><h1>'+title+'</h1><p class="subtitle">'+sub+'</p></div>'+button+'</div>'
+return (title==="Portfolio overview"?"":'<div class="banner"  role="note"><b>Sandbox only</b><span> Synthetic records and illustrative calculations. All screening outcomes require qualified bank review; no lending decision or official taxonomy certification is made here.</span></div>')+'<div class="heading"><div><h1>'+title+'</h1><p class="subtitle">'+sub+'</p></div>'+button+'</div>'
 }
-function table(rows){return '<div class="tablewrap"><table><thead><tr><th>Business / case</th><th>Project</th><th>Requested</th><th>Screening</th><th>Stage</th><th></th></tr></thead><tbody>'+rows.map(c=>'<tr><td><b>'+esc(c.name)+'</b><br><span class="muted">'+esc(c.id)+'</span></td><td>'+esc(c.project)+'</td><td>'+money(c.amount)+'</td><td><span class="pill '+color(c)+'">'+status(c)+'</span></td><td>'+esc(c.stage)+'</td><td><button class="link" data-case="'+esc(c.id)+'">Open</button></td></tr>').join("")+(rows.length?"":'<tr><td colspan="6">No matching applications.</td></tr>')+'</tbody></table></div>'}
+function table(rows){return '<div class="tablewrap"><table><thead><tr><th>Business / case</th><th>Project</th><th>Requested</th><th>Screening</th><th>Stage</th><th></th></tr></thead><tbody>'+rows.map(c=>'<tr><td><b>'+esc(c.name)+'</b><br><span class="muted">'+esc(c.id)+'</span></td><td>'+esc(c.project)+'</td><td>'+money(c.amount)+'</td><td><span class="pill '+color(c)+'">'+status(c)+'</span></td><td>'+esc(c.stage)+'</td><td><button class="link" data-case="'+esc(c.id)+'" aria-label="Open '+esc(c.name)+'">Open →</button></td></tr>').join("")+(rows.length?"":'<tr><td colspan="6">No matching applications.</td></tr>')+'</tbody></table></div>'}
 const kpi=(label,value,sub)=>'<div class="card kpi"><label>'+label+'</label><strong>'+value+'</strong><small>'+sub+'</small></div>';
+const paths={
+ wallet:'M3 7h16V4L4 6q-1 0-1 2v11h18V8H3m18 4h-6v4h6',
+ files:'M6 3h8l5 5v13H6zM14 3v6h5M9 13h7m-7 4h5',
+ check:'M21 12a9 9 0 1 1-9-9q2 0 4 1M8 11l4 4L21 5',
+ leaf:'M4 20 15 9M6 18C-1 4 14 7 20 3c0 11-2 19-14 15Z',
+ arrow:'M9 6l6 6-6 6'
+};
+const icon=k=>`<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" fill="none"><path d="${paths[k]}"/></svg>`;
+const states=['Ready for bank review','Pending evidence','Not aligned'];
 function overview(){
-let total=cases.reduce((a,c)=>a+c.amount,0),ready=cases.filter(c=>color(c)==="green").length,measured=cases.filter(c=>c.measured);
-let priorities=cases.filter(c=>color(c)!=="green").slice(0,3);
-el.innerHTML=head("Portfolio overview","A clear view of your green-finance pipeline, evidence readiness and follow-up priorities.",'<button class="primary" data-go="new">＋ New screening</button>')+
-'<div class="grid kpi-grid">'+kpi("Financing requested",money(total),"Synthetic case volume")+kpi("Applications",cases.length,"All demonstration cases")+kpi("Ready for bank review",ready,"Evidence screening only")+kpi("Simulated measured impact",fmt(measured.reduce((a,c)=>a+tonnes(c),0),1)+" tCO₂e","Synthetic records, not verified impact")+'</div>'+
-'<div class="grid columns"><div class="card"><div class="row space"><div><h2>Screening status</h2><p class="muted">Where each case currently sits in the evidence workflow.</p></div><span class="pill">'+cases.length+' cases</span></div>'+
-["Ready for bank review","Pending evidence","Not aligned"].map(s=>{let n=cases.filter(c=>status(c)===s).length;return '<div class="metric"><span>'+s+'</span><b>'+n+' / '+cases.length+'</b></div><div class="bar"><span style="width:'+100*n/Math.max(1,cases.length)+'%"></span></div>'}).join("")+
-'</div><div class="card"><div class="row space"><div><h2>Review priorities</h2><p class="muted">Cases that need information or specialist attention.</p></div><span class="pill amber">'+priorities.length+' open</span></div>'+
-(priorities.length?priorities.map(c=>'<div class="listrow"><div><b>'+esc(c.name)+'</b><div class="muted">'+c.docs.filter(Boolean).length+'/4 evidence items · '+status(c)+'</div></div><button class="link" data-case="'+esc(c.id)+'">Review →</button></div>').join(""):'<div class="empty-state"><b>Nothing waiting for review</b>All sample cases are ready for the next step.</div>')+
-'<p class="inlinehelp">A green status means ready for human bank review — never a loan approval.</p></div></div>'+
-'<div class="card"><div class="row space"><div><h2>Recent applications</h2><p class="muted">Open a case to inspect its screening and evidence.</p></div><button class="link" data-go="cases">View all applications →</button></div>'+table(cases.slice(0,5))+'</div>'
+ const total=cases.reduce((a,c)=>a+c.amount,0);
+ const measured=cases.filter(c=>c.measured);
+ const counts=states.map(s=>cases.filter(c=>status(c)===s).length);
+ const queue=cases.filter(c=>color(c)!=='green').sort((a,b)=>Number(color(b)==='red')-Number(color(a)==='red')||readiness(b)-readiness(a));
+ const colors=['#087957','#e7a638','#d66c62'];
+ let offset=0;
+ const arcs=counts.map((n,i)=>{
+   const length=100*n/Math.max(1,cases.length);
+   const gap=Math.min(0.9,length/5);
+   const arc=n?`<circle cx="60" cy="60" r="50" fill="none" stroke="${colors[i]}" stroke-width="14" pathLength="100" stroke-dasharray="${length-gap} 100" stroke-dashoffset="-${offset}" />`:'';
+   offset+=length;
+   return arc;
+ }).join('');
+ const stat=(i,label,value,unit,sub,route)=>`<button class="card stat" data-go="${route}">
+ <span>${icon(i)}${label}</span><strong>${value} <em>${unit}</em></strong><small>${sub}</small></button>`;
+ el.innerHTML=head('Portfolio overview','Track financing requests and see which applications need attention.','<button class="primary" data-go="new">＋ New screening</button>')+
+ `<div class="grid stats">
+ ${stat('wallet','Requested',fmt(total),'JOD','Total financing','cases')}
+ ${stat('files','Applications',cases.length,'','All stages','cases')}
+ ${stat('check','Review ready',counts[0],'','Screening complete','cases/0')}
+ ${stat('leaf','CO₂e avoided',fmt(measured.reduce((a,c)=>a+tonnes(c),0),1),'t','Simulated monitoring','impact')}
+ </div>
+ <div class="grid panels">
+ <section class="card"><h2>Screening status</h2>
+ <div class="distribution">
+ <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120">${arcs}</svg><div>${cases.length}<small>Applications</small></div></div>
+ <div class="legend">${states.map((s,i)=>`<button data-go="cases/${i}"><i style="background:${colors[i]}"></i>${s}<b>${counts[i]}</b>${icon('arrow')}</button>`).join('')}</div>
+ </div></section>
+ <section class="card"><div class="row space"><h2>Needs attention</h2><button class="pill amber" data-go="cases/open">${queue.length} open →</button></div>
+ ${queue.slice(0,3).map(c=>`<button class="task" data-case="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.id)} · ${color(c)==='red'?'Review failed checks':c.docs.every(Boolean)?'Complete screening checks':(4-c.docs.filter(Boolean).length)+' of 4 documents missing'}</small></span><span class="segments" aria-label="${c.docs.filter(Boolean).length} of 4 documents present">${c.docs.map(d=>'<i class="'+(d?'filled':'')+'"></i>').join('')}</span>${icon('arrow')}</button>`).join('')||'<p>All applications are ready for bank review.</p>'}
+ </section></div>
+ <section class="card recent"><div class="row space"><h2>Recent applications</h2><button class="link" data-go="cases">View all →</button></div>${table(cases.slice(-5).reverse())}</section>`;
 }
-function allCases(){
+function allCases(stateKey){
 el.innerHTML=head("Applications","Search the pipeline, filter by screening status and open a case to review its evidence.",'<button class="primary" data-go="new">＋ New screening</button>')+
-'<div class="card"><div class="toolbar"><div><h2>All applications <span class="results-count" id="resultsCount"></span></h2><p class="muted">Use filters to narrow the case list.</p></div><div class="filters"><input class="filter" id="search" placeholder="Search business or ID" aria-label="Search applications"><select class="filter" id="statusFilter" aria-label="Filter by screening status"><option value="">All statuses</option><option>Ready for bank review</option><option>Pending evidence</option><option>Not aligned</option></select></div></div><div id="rows" aria-live="polite">'+table(cases)+'</div></div>';
+'<div class="card"><div class="toolbar"><div><h2>All applications <span class="results-count" id="resultsCount"></span></h2><p class="muted">Use filters to narrow the case list.</p></div><div class="filters"><input class="filter" id="search" placeholder="Business, ID or project" aria-label="Search applications"><select class="filter" id="statusFilter" aria-label="Filter by screening status"><option value="">All statuses</option><option>Needs attention</option><option>Ready for bank review</option><option>Pending evidence</option><option>Not aligned</option></select></div></div><div id="rows" aria-live="polite">'+table(cases)+'</div></div>';
 const search=document.getElementById("search"),filter=document.getElementById("statusFilter");
-const apply=()=>{const term=search.value.trim().toLowerCase(),state=filter.value;const rows=cases.filter(c=>(!term||(c.name+" "+c.id+" "+c.project).toLowerCase().includes(term))&&(!state||status(c)===state));document.getElementById("rows").innerHTML=table(rows);document.getElementById("resultsCount").textContent=rows.length+" of "+cases.length;};
-search.addEventListener("input",apply);filter.addEventListener("change",apply);apply();
+filter.value=stateKey==="open"?"Needs attention":states[stateKey]||"";const apply=()=>{const term=search.value.trim().toLowerCase(),state=filter.value;const rows=cases.filter(c=>(!term||(c.name+" "+c.id+" "+c.project).toLowerCase().includes(term))&&(!state||status(c)===state||(state==="Needs attention"&&color(c)!=="green")));document.getElementById("rows").innerHTML=table(rows);document.getElementById("resultsCount").textContent=rows.length+" of "+cases.length;};
+search.addEventListener("input",apply);filter.addEventListener("change",()=>{const key=states.indexOf(filter.value);history.replaceState(null,"","#cases"+(key>=0?"/"+key:filter.value?"/open":""));apply()});apply();
 }
 const field=(label,n,type="number",v="",extra="")=>'<div class="field"><label for="'+n+'">'+label+'</label><input id="'+n+'" name="'+n+'" type="'+type+'" value="'+esc(v)+'" '+extra+' required></div>';
 function newCase(){
@@ -129,7 +267,17 @@ field("Projected annual grid use (kWh)","after","number",42000,'min="0" step="1"
 field("Illustrative emissions factor (kgCO₂e/kWh)","factor","number",.5,'min="0" max="2" step=".01"')+
 field("Illustrative electricity tariff (JOD/kWh)","tariff","number",.1,'min="0" max="10" step=".001"')+
 '</div><div class="formnote">These inputs produce indicative savings only. A real assessment must use a bank-approved baseline, factor source, reporting period, project boundary and methodology.</div></section><div id="formError" class="form-error" role="alert"></div><div class="actions"><button class="primary" type="submit">Create case and continue →</button><button type="button" class="secondary" data-go="cases">Cancel</button></div></form></div>';
-document.getElementById("newform").onsubmit=e=>{e.preventDefault();const g=id=>document.getElementById(id).value;const baseline=+g("baseline"),after=+g("after");const err=document.getElementById("formError");if(after>baseline){err.textContent="Projected annual grid use is higher than the baseline. Review the figures before creating this energy-reduction case.";document.getElementById("after").focus();return;}let c={id:"GB-"+String(Math.max(0,...cases.map(c=>+c.id.split("-")[1]||0))+1).padStart(3,"0"),name:g("name").trim(),project:g("project"),amount:+g("amount"),baseline,after,factor:+g("factor"),tariff:+g("tariff"),sc:"pending",dnsh:"pending",mss:"pending",docs:[false,false,false,false],stage:"Draft",measured:false,notes:"Illustrative new case"};if(!c.name){err.textContent="Enter a business or applicant name to continue.";document.getElementById("name").focus();return;}cases.push(c);save();go("case/"+c.id);}
+const form=document.getElementById('newform'),preview=document.createElement('output');
+preview.id='savings';
+form.querySelector('.formnote').before(preview);
+function updateEstimate(){
+ const [before,after,factor,tariff]=['baseline','after','factor','tariff'].map(k=>form.elements[k].valueAsNumber);
+ const saving=before-after;
+ preview.textContent=[before,after,factor,tariff].every(n=>Number.isFinite(n)&&n>=0)&&saving>=0?
+ `Estimated annual savings · ${fmt(saving)} kWh · ${fmt(saving*factor/1000,2)} tCO₂e · JOD ${fmt(saving*tariff,2)}`:'Check your energy inputs to see estimated savings.';
+}
+form.addEventListener('input',updateEstimate);updateEstimate();
+form.onsubmit=e=>{e.preventDefault();const g=id=>document.getElementById(id).value;const baseline=+g("baseline"),after=+g("after");const err=document.getElementById("formError");if(after>baseline){err.textContent="Projected annual grid use is higher than the baseline. Review the figures before creating this energy-reduction case.";document.getElementById("after").focus();return;}let c={id:"GB-"+String(Math.max(0,...cases.map(c=>+c.id.split("-")[1]||0))+1).padStart(3,"0"),name:g("name").trim(),project:g("project"),amount:+g("amount"),baseline,after,factor:+g("factor"),tariff:+g("tariff"),sc:"pending",dnsh:"pending",mss:"pending",docs:[false,false,false,false],stage:"Draft",measured:false,notes:"Illustrative new case"};if(!c.name){err.textContent="Enter a business or applicant name to continue.";document.getElementById("name").focus();return;}cases.push(c);save();go("case/"+c.id);}
 }
 function decision(n,label,value){return '<div class="field"><label for="'+n+'">'+label+'</label><select id="'+n+'"><option value="pending" '+(value==="pending"?"selected":"")+'>Pending / unknown</option><option value="pass" '+(value==="pass"?"selected":"")+'>Pass (human reviewed)</option><option value="fail" '+(value==="fail"?"selected":"")+'>Fail</option></select></div>'}
 function detail(id){const c=cases.find(x=>x.id===id);if(!c){go("cases");return}el.innerHTML='<button class="link back" data-go="cases">All applications</button>'+head(esc(c.name),esc(c.id)+" · "+esc(c.project)+" · "+money(c.amount))+'<div class="hero"><div><span class="hero-kicker">SCREENING STATUS · NOT A CREDIT DECISION</span><h2>'+status(c)+'</h2><p class="subtitle">Evidence readiness measures completion only. It does not indicate creditworthiness or official taxonomy alignment.</p></div><div class="scorecircle" aria-label="Readiness '+readiness(c)+' percent"><b>'+readiness(c)+'%</b></div></div><div class="grid columns"><div class="card"><h2>Environmental screening</h2><p class="muted">Demonstration mapping for JNGT substantial contribution, DNSH and minimum social safeguards. Bank officers would validate the actual criteria.</p><div class="fields">'+decision("sc","Substantial contribution",c.sc)+decision("dnsh","Do no significant harm",c.dnsh)+decision("mss","Minimum social safeguards",c.mss)+'</div><h3>Evidence checklist</h3>'+["Project description / technical quotation","Energy baseline or engineering estimate","Environmental safeguards / compliance","Minimum social safeguards declaration"].map((n,i)=>'<label class="listrow"><span>'+n+'</span><input type="checkbox" data-doc="'+i+'" '+(c.docs[i]?"checked":"")+ ' aria-label="'+n+' accepted"></label>').join("")+'<div class="actions"><button class="primary" id="saveReview">Save screening</button><button class="secondary" id="sendReview" '+(color(c)!=="green"?"disabled":"")+'>Mark ready for bank review</button></div><div id="msg" class="statusmessage" role="status"></div></div><div class="card"><h2>Estimated project benefit</h2><div class="metric"><span>Annual baseline</span><b>'+fmt(c.baseline)+' kWh</b></div><div class="metric"><span>Annual proposed grid use</span><b>'+fmt(c.after)+' kWh</b></div><div class="metric"><span>Grid use reduction</span><b>'+fmt(kwh(c))+' kWh</b></div><div class="metric"><span>Avoided emissions</span><b>'+fmt(tonnes(c),2)+' tCO₂e</b></div><div class="metric"><span>Gross annual bill saving*</span><b>'+money(kwh(c)*c.tariff)+'</b></div><div class="notice" style="margin-top:17px">*Assumptions only, excludes O&M, financing cost, demand fees and export credits. Measurement requires verified source records.</div><div class="metric"><span>Measurement status</span><b>'+ (c.measured?"Illustrative measured":"Estimate only")+'</b></div><button class="secondary" id="measure" '+(color(c)!=="green"?"disabled":"")+'>Toggle simulated monitoring status</button></div></div>';document.getElementById("saveReview").onclick=()=>{["sc","dnsh","mss"].forEach(n=>c[n]=document.getElementById(n).value);c.docs=[...document.querySelectorAll("[data-doc]")].map(x=>x.checked);c.stage=color(c)==="green"? "Screened":"Evidence review";if(color(c)!=="green")c.measured=false;save();detail(id);document.getElementById("msg").textContent="Screening saved."};document.getElementById("sendReview").onclick=()=>{c.stage="Bank review";save();detail(id);document.getElementById("msg").textContent="Marked for human bank review. No loan approval performed."};document.getElementById("measure").onclick=()=>{c.measured=!c.measured;c.stage=c.measured?"Monitored":"Bank review";save();detail(id)}}
@@ -148,15 +296,37 @@ document.getElementById("export").onclick=()=>{let csv=[["case_id","project","ba
 function method(){el.innerHTML=head("Methodology and safeguards","Design principles for a limited, bank-controlled proof of concept.")+'<div class="card"><h2>Environmental screening</h2><div class="tri"><div class="mini"><b>Substantial contribution</b><p class="muted">Review applicable activity criteria.</p></div><div class="mini"><b>Do no significant harm</b><p class="muted">Review environmental safeguards.</p></div><div class="mini"><b>Minimum social safeguards</b><p class="muted">Review undertaking-level compliance.</p></div></div><p class="formnote">Demo readiness = 20 points for each satisfied screen + 10 for each of four accepted evidence items. A failed gate overrides the score; unknowns or missing evidence require review. This is not a risk or credit score.</p><h2>Impact methodology</h2><p>Reduction = max(0, baseline annual grid kWh − post-project annual grid kWh); avoided tCO₂e = reduction × approved factor (kgCO₂e/kWh) / 1,000. Real measurement must address baseline normalization, project boundary, attribution, uncertainty and double counting. Demo factor and tariff are illustrative.</p><h2>Official references</h2><p><a class="link" href="https://www.cbj.gov.jo/EBV4.0/Root_Storage/AR/Financial_Stability_/ENG_Jordan_National_Green_Taxonomy_FINAL-1.pdf" target="_blank" rel="noopener">Jordan National Green Taxonomy (January 2026)</a></p><p><a class="link" href="https://cbj.gov.jo/EBV4.0/Root_Storage/AR/Publish/FAQs_Jordan_National_Green_Taxonomy_Offical__v8.pdf" target="_blank" rel="noopener">CBJ taxonomy FAQ (May 2026)</a></p><div class="notice">GreenBridge does not certify a project, offer financing, conduct KYC or process real personal data. The production system would require a bank-approved rulebook, integrations, security controls and contractual approval.</div><div class="actions"><button class="secondary" id="reset">Reset synthetic demo data</button></div></div>';document.getElementById("reset").onclick=()=>{if(confirm("Reset all local demonstration cases to the original synthetic examples?")){cases=structuredClone(seed);save();go("overview")}}}
 function render(){
 let route=location.hash.slice(1)||"overview";
-document.querySelectorAll("[data-nav]").forEach(b=>{let active=b.dataset.nav===(route.startsWith("case/")?"cases":route);b.classList.toggle("active",active);active?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
+document.querySelectorAll("[data-nav]").forEach(b=>{let active=b.dataset.nav===(route.startsWith("case/")?"cases":route.split("/")[0]);b.classList.toggle("active",active);active?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")});
 if(route==="overview"){document.title="Overview · GreenBridge";overview();}
-else if(route==="cases"){document.title="Applications · GreenBridge";allCases();}
+else if(route==="cases"||route.startsWith("cases/")){document.title="Applications · GreenBridge";allCases(route.split("/")[1]);}
 else if(route==="new"){document.title="New screening · GreenBridge";newCase();}
 else if(route==="impact"){document.title="Impact tracker · GreenBridge";impact();}
 else if(route==="method"){document.title="Methodology · GreenBridge";method();}
 else if(route.startsWith("case/")){document.title="Application review · GreenBridge";detail(route.slice(5));}
 else{go("overview");return;}
-let f=document.createElement("p");f.className="foot";f.textContent="GreenBridge · Concept prototype · Synthetic data only · All decisions and methodology require bank validation.";el.append(f);
+document.querySelector(".breadcrumb strong").textContent=document.title.split(" · ")[0];window.scrollTo(0,0);el.focus({preventScroll:true});let f=document.createElement("p");f.className="foot";f.textContent="GreenBridge · Concept prototype · Synthetic data only · All decisions and methodology require bank validation.";el.append(f);
 }
-document.getElementById("menuToggle").addEventListener("click",()=>{const open=document.querySelector(".app").classList.toggle("sidebar-open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(open));document.getElementById("menuToggle").setAttribute("aria-label",open?"Close workspace navigation":"Open workspace navigation")});document.body.addEventListener("click",e=>{let b=e.target.closest("[data-nav],[data-go],[data-case]");if(!b)return;go(b.dataset.nav||b.dataset.go||"case/"+b.dataset.case);document.querySelector(".app").classList.remove("sidebar-open");document.getElementById("menuToggle").setAttribute("aria-expanded","false");el.focus()});window.addEventListener("hashchange",render);render();
+
+const menu=document.getElementById('menuToggle'),shell=document.querySelector('.app'),side=document.querySelector('aside'),main=document.querySelector('main');
+const narrow=matchMedia('(max-width:680px)');
+function toggleMenu(open){
+ shell.classList.toggle('sidebar-open',open);
+ menu.setAttribute('aria-expanded',String(open));
+ main.inert=open;
+ if(open)side.querySelector('.active')?.focus();
+ else if(narrow.matches)menu.focus();
+}
+menu.onclick=()=>toggleMenu(true);
+side.insertAdjacentHTML('afterbegin','<button class="mobile-menu" style="margin:0 0 12px auto;background:white" aria-label="Close navigation">✕</button>');
+side.querySelector('.mobile-menu').onclick=()=>toggleMenu(false);
+narrow.addEventListener('change',()=>toggleMenu(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&main.inert)toggleMenu(false)});
+document.body.addEventListener('click',e=>{
+ if(main.inert&&!side.contains(e.target)){toggleMenu(false);return}
+ const b=e.target.closest('[data-nav],[data-go],[data-case]');
+ if(!b)return;
+ if(main.inert)toggleMenu(false);
+ go(b.dataset.nav||b.dataset.go||'case/'+b.dataset.case);
+});
+window.addEventListener('hashchange',()=>{if(main.inert)toggleMenu(false);render()});render();
 </script></body></html>
