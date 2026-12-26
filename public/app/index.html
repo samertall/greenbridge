@@ -121,13 +121,13 @@ aside{overflow-y:auto;z-index:25;background:#092f29}
 .ring svg{display:block;transform:rotate(-90deg)}
 .ring div{position:absolute;inset:0;display:grid;align-content:center;font-weight:750;font-size:26px}
 .ring small{font-weight:500;font-size:11px}
-.legend{flex:1}
-.legend button,.task{display:flex;align-items:center;width:100%;text-align:left;padding:12px 2px;gap:9px;color:#28463c;font-size:13px;border-bottom:1px solid #edf1ef}
-.legend button:hover,.task:hover,tbody tr:hover{background:#f2f8f4}
-.legend button:last-child,.task:last-child{border:0}
-.legend b,.segments{margin-left:auto}
-.legend i{border-radius:50%;width:9px;height:9px;flex:none}
-.legend svg,.task svg{color:#658477;flex:none;width:16px}
+.status-list{flex:1}
+.status-list button,.task{display:flex;align-items:center;width:100%;text-align:left;padding:12px 2px;gap:9px;color:#28463c;font-size:13px;border-bottom:1px solid #edf1ef}
+.status-list button:hover,.task:hover,tbody tr:hover{background:#f2f8f4}
+.status-list button:last-child,.task:last-child{border:0}
+.status-list b,.segments{margin-left:auto}
+.status-list i{border-radius:50%;width:9px;height:9px;flex:none}
+.status-list svg,.task svg{color:#658477;flex:none;width:16px}
 .task small{display:block;margin-top:5px}
 .task span:first-child,td,.hero h2{overflow-wrap:anywhere}
 .segments{display:flex;gap:3px}
@@ -142,7 +142,7 @@ aside{overflow-y:auto;z-index:25;background:#092f29}
 @media(max-width:1140px){
 .panels{grid-template-columns:1fr}
 .distribution{gap:9%;justify-content:center}
-.legend{max-width:420px}
+.status-list{max-width:420px}
 .stats{grid-template-columns:1fr 1fr}
 }
 @media(max-width:1020px){
@@ -161,7 +161,7 @@ td .link{width:100%;background:#edf6ee;padding:10px;border-radius:8px}
 .fields{grid-template-columns:1fr}
 .heading,.hero{flex-direction:column;align-items:flex-start}
 .distribution{flex-direction:column;gap:8px}
-.legend{width:100%}
+.status-list{width:100%}
 .ring{width:140px}
 .steps{flex-wrap:wrap}
 }
@@ -239,7 +239,7 @@ function overview(){
  <section class="card"><h2>Screening status</h2>
  <div class="distribution">
  <div class="ring" aria-hidden="true"><svg viewBox="0 0 120 120">${arcs}</svg><div>${cases.length}<small>Applications</small></div></div>
- <div class="legend">${states.map((s,i)=>`<button data-go="cases/${i}"><i style="background:${colors[i]}"></i>${s}<b>${counts[i]}</b>${icon('arrow')}</button>`).join('')}</div>
+ <div class="status-list">${states.map((s,i)=>`<button data-go="cases/${i}"><i style="background:${colors[i]}"></i>${s}<b>${counts[i]}</b>${icon('arrow')}</button>`).join('')}</div>
  </div></section>
  <section class="card"><div class="row space"><h2>Needs attention</h2><button class="pill amber" data-go="cases/open">${queue.length} open →</button></div>
  ${queue.slice(0,3).map(c=>`<button class="task" data-case="${esc(c.id)}"><span><b>${esc(c.name)}</b><small>${esc(c.id)} · ${color(c)==='red'?'Review failed checks':c.docs.every(Boolean)?'Complete screening checks':(4-c.docs.filter(Boolean).length)+' of 4 documents missing'}</small></span><span class="segments" aria-label="${c.docs.filter(Boolean).length} of 4 documents present">${c.docs.map(d=>'<i class="'+(d?'filled':'')+'"></i>').join('')}</span>${icon('arrow')}</button>`).join('')||'<p>All applications are ready for bank review.</p>'}
