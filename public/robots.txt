@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://greenbridge.samertall.com/sitemap.xml
